@@ -1,9 +1,10 @@
 cff-version: "1.2.0"
 message: "Please cite the preprint by Peiwei Wu and Qian Peng when using these results or the accompanying verification script."
 title: "Complete Classification of Local Rings Satisfying the VandeBogert--Walker Koszul Equality Property"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-15"
 repository-code: "https://github.com/zxcipo753/vandebogert-walker-complete-classification"
+doi: "10.5281/zenodo.25226344"
 authors:
   - family-names: Wu
     given-names: Peiwei
@@ -30,6 +31,7 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   date-released: "2026-12-15"
+  doi: "10.5281/zenodo.25226344"
   url: "https://github.com/zxcipo753/vandebogert-walker-complete-classification"
 keywords:
   - total rank conjecture

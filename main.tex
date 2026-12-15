@@ -76,15 +76,17 @@ numerical and support conditions determine the differentials up to a
 choice of parameters and bases?
 
 Let \((R,\m,k)\) be a commutative Noetherian local ring of dimension \(d\)
-and depth \(t\). Following VandeBogert and Walker
-\cite[Definition~1.5]{VW25}, we call a complex
+and depth \(t\). For finite nonnegative integers \(b_0,\ldots,b_d\),
+consider a complex
 \[
  P=(0\longrightarrow P_d\longrightarrow\cdots
           \longrightarrow P_1\xrightarrow{\partial_1}P_0
-          \longrightarrow 0),\qquad P_j=R^{b_j},
+          \longrightarrow 0),\qquad P_j=R^{b_j}.
 \]
-\emph{tiny} if each \(H_j(P)\) has finite length and at least one is
-nonzero. Write \(b(P)=\sum_{j=0}^d b_j\). We say that \(R\) has the
+For \(d=0\) the display abbreviates the single term \(P_0\) in degree
+zero. Following VandeBogert and Walker \cite[Definition~1.5]{VW25}, we
+call \(P\) \emph{tiny} if each \(H_j(P)\) has finite length and at least
+one is nonzero. Write \(b(P)=\sum_{j=0}^d b_j\). We say that \(R\) has the
 \emph{VandeBogert--Walker Koszul equality property} \VW{} if every tiny
 \(P\) with \(b(P)=2^d\) is isomorphic as a chain complex to
 \(K(x_1,\ldots,x_d;R)\) for some system of parameters. This is the
@@ -92,20 +94,24 @@ equality assertion of the extended total rank conjecture
 \cite[Conjecture~1.11]{VW25}.
 
 Walker \cite[Theorems~2 and~2.4]{Wal17} proved the total rank bound for
-finite-length modules of finite projective dimension in odd prime
+nonzero finite-length modules of finite projective dimension in odd prime
 characteristic and over complete intersections with \(2\) invertible,
 and determined the equality case over quasi-Roberts rings with \(2\)
 invertible. For tiny complexes the bound \(b(P)\ge 2^d\) follows over
 rings containing a field from \cite[Theorems~1.7 and~1.9]{VW25}, in
 mixed characteristic \((0,p)\) for \(p>2\) from
 \cite[Corollary~2.11]{Ma26}, and in mixed characteristic \((0,2)\)
-from \cite[Theorem~1.1]{PW26}.
+from \cite[Theorem~1.1]{PW26}. Peng and Wu \cite[Corollary~1.2]{PW26}
+give the bound for tiny complexes without restriction on the
+characteristic, including characteristic \(p^a\) with \(a>1\).
 
 At equality the ranks \(b_j=\binom dj\) are forced in every degree
-\cite[Theorem~A]{WP26}. Theorem~B of \cite{WP26} proves \VW{} over
-all Cohen--Macaulay local rings and gives two-dimensional counterexamples
-in each characteristic. It leaves open which individual rings outside
-the Cohen--Macaulay case satisfy \VW{}. We answer this question.
+\cite[Theorem~A]{WP26}. Wu and Peng \cite[Theorem~B]{WP26} prove \VW{}
+over all Cohen--Macaulay local rings and give counterexamples on
+two-dimensional complete local domains of depth one over every coefficient
+field and in mixed characteristic \((0,p)\) for every prime \(p\).
+We determine which individual rings outside the Cohen--Macaulay case
+satisfy \VW{}.
 
 Write \(\Rh\) for the \(\m\)-adic completion and put
 \[
@@ -199,17 +205,24 @@ to a Koszul complex on a system of parameters. Every class occurs for
 a minimal tiny complex of total rank four.
 \end{mainprop}
 
-For a row \((a,b)\) generating a parameter ideal, the column
-\((-b,a)^{\mathsf t}\) generates its kernel on \(U\). A second
-differential giving exactness there must be a unit multiple of this
-column. The multiplier need not extend to a unit of \(R\). To analyze
-when it always extends, we first prove that equality of unit groups
-forces \(S\) to be finite over \(R\). This step is needed before one
-can apply the theory of semilocal rings with the same units
-\cite{DL02}. We give the short residue-field argument as well.
+In \emph{Changing a Koszul column} \cite[Section~2]{WP26}, Wu and Peng
+use finite extensions of local domains to construct \(P(a,b;u)\).
+They multiply the Koszul column \((-b,a)^{\mathsf t}\) by a unit \(u\)
+of the larger ring and compare the entry ideals of the two differentials
+to rule out a Koszul complex. Proposition~\ref{prop:D} recovers a multiplier
+\(u\in S^\times\) from \emph{every} equality complex in dimension two
+and depth one. Indeed, the Koszul column freely generates the kernel
+of the parameter row \((a,b)\) locally on \(U\). We use the intrinsic
+ring of sections \(S\), even when it is not finite over \(R\), and
+realize every class in \(S^\times/R^\times\).
 
-In dimension at least three there is a different source of freedom.
-We can change the image of \(e_1\wedge e_2\) in a third coordinate.
+To decide when every multiplier extends to a unit of \(R\), we show
+that \(S^\times=R^\times\) forces \(S\) to be finite over \(R\).
+This supplies the semilocality needed for the structure theory of
+extensions with the same units \cite{DL02}.
+
+For \(d\ge 3\) and \(1\le t<d\) there is a different source of freedom.
+We can change the image of \(e_1\wedge e_2\) in the \(e_d\)-coordinate.
 A socle element modulo a maximal regular sequence supplies the new
 entry. Section~\ref{sec:perturb} extends this change to all degrees
 and constructs changes of basis locally on \(U\).
@@ -234,12 +247,16 @@ If \(P\) is tiny, the \(u_i\) then form a system of parameters.
 \end{lemma}
 
 \begin{proof}
-A bounded complex of projectives admits only null-homotopic maps to
-acyclic complexes. Indeed, starting in the lowest degree, lift the
-map into the cycles through the preceding boundary map, then subtract
-this homotopy and continue in the next degree. Thus applying the Hom
-complex out of it to a quasi-isomorphism gives a quasi-isomorphism,
-by passage to the cone. It follows that maps between such complexes
+A chain map from a bounded complex \(P\) of projectives to an acyclic
+complex \(C\) is null-homotopic. Starting in the lowest degree, suppose
+we have killed the components below degree \(j\). The remaining map
+\(P_j\to C_j\) lands in \(Z_j(C)\). Projectivity lifts it through
+\(\partial^C_{j+1}\colon C_{j+1}\twoheadrightarrow Z_j(C)\) to a map
+\(h_j\colon P_j\to C_{j+1}\). Subtracting \(\partial^C h+h\partial^P\)
+with only this component of \(h\) nonzero kills degree \(j\) as well.
+Applying this argument to all shifts of an acyclic cone shows that
+\(\operatorname{Hom}_R(P,-)\) preserves quasi-isomorphisms. It follows
+that maps between bounded complexes of projectives
 in \(D(R)\) are homotopy classes of chain maps. In particular a derived
 isomorphism has representatives \(f,g\) in opposite directions which
 are homotopy inverses.
@@ -365,6 +382,21 @@ inverse maps commute, and their product differs from \(\id_K\) by
 \(\bigl(1-(1+c)^{-1}-c(1+c)^{-1}\bigr)N=0\).
 \end{proof}
 
+\noindent\emph{Remark.}
+Part~(1) is a Chevalley--Eilenberg differential
+\cite[Section~7.7, pp.~238--239]{Wei94}. Give \(E\) the alternating
+bracket \([e_1,e_2]=-\vb\), with all other brackets for \(i<j\) zero.
+Jacobi holds even in characteristic two, since every triple of distinct
+basis vectors contains a central vector and the terms for a repeated
+vector cancel. The functional \(e_i\mapsto y_i\) kills the bracket
+because \(\partial\vb=0\), so it defines a right action on \(A\).
+The action term is \(\partial\) and the bracket term is
+\(-[e_1,e_2]\wedge\pi=\vb\wedge\pi\). The key steps here are the
+explicit local change of basis \(\Phi_{\wb}\) in part~(2) and the
+choice in Theorem~\ref{thm:failure} that ensures both
+\(1+c\in R_\p^\times\) at every \(\p\in U\) and
+\(I_1(\partial'_2)\not\subseteq I_1(\partial'_1)\) over \(R\).
+
 \begin{theorem}\label{thm:failure}
 Assume that \(d\ge 2\) and \(t=0\), or that \(d\ge 3\) and
 \(1\le t\le d-1\). There is a system of parameters \(y_1,\ldots,y_d\)
@@ -475,7 +507,8 @@ Reading off the \(e_1\wedge e_2\) coefficient gives
  \end{cases}
 \]
 In particular, \(c\in uR_\p\subseteq\p R_\p\) by \eqref{eq:socle}.
-Thus \(1+c\in R_\p^\times\).
+Thus \(1+c\in R_\p^\times\). Only \(y_r\) and \(y_r(1+c)\) need
+to be inverted in these formulas, so no division by \(u\) is involved.
 
 In either case \(\Phi_{\wb}\) identifies \(P'_\p\) with the contractible
 parameter Koszul complex over \(R_\p\). This proves tininess. Since
@@ -627,11 +660,13 @@ presuppose that \(S\) is finite. Completion preserves dimension and
 depth, so the preceding observations apply also to \(A\).
 
 \begin{lemma}\label{lem:completion}
-For \(d=2\) and \(t=1\),
+For \(d=2\) and \(t=1\), the natural map of groups
 \[
-                    S^\times=R^\times
-            \quad\Longleftrightarrow\quad \Sh^\times=A^\times .
+           S^\times/R^\times\longrightarrow\Sh^\times/\Rh^\times,
+           \qquad [u]\longmapsto [u\otimes 1],
 \]
+is an isomorphism. In particular, \(S^\times=R^\times\) if and only if
+\(\Sh^\times=A^\times\).
 \end{lemma}
 
 \begin{proof}
@@ -645,22 +680,24 @@ gives a canonical isomorphism
                   S/R\xrightarrow{\ \sim\ }\Sh/A .
 \end{equation}
 By faithful flatness \(S\) embeds in \(\Sh\), and \eqref{eq:basechange}
-gives \(\Sh=S+A\) and \(S\cap A=R\). If \(\Sh^\times=A^\times\),
-every unit of \(S\) and its inverse therefore belong to \(R\).
+gives \(\Sh=S+A\) and \(S\cap A=R\). If \(u\in S^\times\) maps into
+\(A^\times\), then \(u\in S\cap A=R\), so \(u\in R^\times\) by
+Lemma~\ref{lem:units}. This proves injectivity.
 
-Conversely, suppose \(\hat u\in\Sh^\times\setminus A^\times\).
-Lemma~\ref{lem:units} for \(A\) gives \(\hat u\notin A\). Choose
-\(N\ge 1\) with \(\m_A^N\hat u^{-1}\subseteq A\). Write
+For surjectivity take any \(\hat u\in\Sh^\times\). Since \(\Sh/A\)
+is \(\m_A\)-torsion, choose \(N\ge 1\) with
+\(\m_A^N\hat u^{-1}\subseteq A\). Write
 \(\hat u=s+\hat r\) with \(s\in S\) and \(\hat r\in A\), and choose
-\(r\in R\) with \(r-\hat r\in\m_A^{N+1}\). Then \(u=s+r\) is outside
-\(A\), yet
+\(r\in R\) with \(r-\hat r\in\m_A^{N+1}\). Then \(u=s+r\in S\) satisfies
 \[
- u\hat u^{-1}=1+(r-\hat r)\hat u^{-1}\in 1+\m_A\subseteq A^\times .
+ u\hat u^{-1}=1+(r-\hat r)\hat u^{-1}
+      \in 1+\m\Rh\subseteq\Rh^\times .
 \]
-Hence \(u\) is a unit in \(\Sh\). Multiplication by \(u\) on \(S\)
-becomes an isomorphism after tensoring with \(A\). Faithful flatness
-annihilates neither a nonzero kernel nor a nonzero cokernel, even
-without a finiteness assumption. Thus \(u\in S^\times\setminus R^\times\).
+In particular \(u\) is a unit in \(\Sh\). Multiplication by \(u\) on
+\(S\) becomes an isomorphism after tensoring with \(A\), hence was
+already an isomorphism by faithful flatness, without any finiteness
+assumption on \(S\). Thus \(u\in S^\times\) and its class maps to
+\([\hat u]\).
 \end{proof}
 
 \subsection*{Finiteness of the ring of sections}
@@ -800,8 +837,10 @@ Passing to each factor gives \(H^j_{\n_i}(B_i)=0\) for \(j=0,1\).
 Thus \(\depth B_i\ge 2\), while finiteness over \(A\) gives
 \(\dim B_i\le 2\). Each factor is Cohen--Macaulay of dimension two.
 
-We now give the local case of the semilocal unit-group argument of
-de Souza Doering and Lequain \cite[Theorems~1 and~3]{DL02}.
+The following equal-units argument is the local case of de Souza
+Doering and Lequain \cite[Theorems~1 and~3]{DL02}. Their hypothesis
+that the larger ring be semilocal holds here by the finiteness of
+\(\Sh\) proved in Lemma~\ref{lem:finite}.
 Put \(J=\Jac(\Sh)=\prod_i\n_i\). Since \(1+J\subseteq\Sh^\times=A^\times\),
 we have \(J\subseteq A\). Its elements are nonunits, so \(J\subseteq\m_A\).
 The reverse inclusion holds by contraction of maximal ideals. Hence
@@ -937,6 +976,12 @@ the Cohen--Macaulay implication prove the corollary.
 
 \subsection*{Gluing two closed points}
 
+Goto's gluing theorem \cite[Theorem~(2.5)]{Got81} explains the
+Buchsbaum property of these examples. In particular,
+\cite[Example~(4.5)]{Got81} gives the ring of Corollary~\ref{cor:C}(1)
+for \(d=2\) and \(k=\F_2\). We give direct proofs to see how the
+residue maps determine Koszul rigidity.
+
 \begin{proof}[Proof of Corollary~\ref{cor:C}]
 For (1) and (2) let \(B_1,B_2\) be the two indicated factors, with
 maximal ideals \(\n_1,\n_2\). They are complete regular local domains
@@ -962,9 +1007,10 @@ when the second factor has characteristic two. In both (1) and (2),
 Thus \(R\) has depth one, is Buchsbaum by \eqref{eq:buchsbaum}, and
 satisfies \VW{} by Theorem~\ref{thm:A}(3)(iv).
 
-For (3) we identify two rational points of the affine plane, a
-finite-field instance of the gluing construction in
-\cite[Example~4.2]{Got81}. Let \(T,W,\n_1,\n_2\) be as in the statement.
+Goto \cite[Example~(4.2)]{Got81} glues points over an algebraically
+closed field. Part~(3) is the finite-field analogue for two
+\(\F_2\)-rational points of the affine plane.
+Let \(T,W,\n_1,\n_2\) be as in the statement.
 A prime of \(\F_2[x,y]\) disjoint from \(W\) is contained in one of
 \((x,y),(x+1,y)\) by prime avoidance. Hence \(T\) is a regular semilocal
 domain of dimension two with precisely the maximal ideals \(\n_1,\n_2\).
@@ -1006,8 +1052,9 @@ so the domain \(R\) cannot be complete.
 \subsection*{Two ways equality can fail}
 
 \paragraph{A larger residue field on the punctured spectrum.}
-Take \(T=\F_4[[x,y]]\), \(\n=(x,y)T\), and \(R=\F_2+\n\), as in
-\cite[Example~4.4]{Got81}. This local domain is finite over
+For the extension \(\F_4/\F_2\) in dimension two, Goto's construction
+\cite[Example~(4.4)]{Got81} gives \(T=\F_4[[x,y]]\), \(\n=(x,y)T\),
+and \(R=\F_2+\n\). This local domain is finite over
 \(\F_2[[x,y]]\), since it is a submodule of the finite free module
 \(T\) over that ring. Its dimension is two and its maximal ideal is
 \(\n\). Here \(T/R\cong\F_4/\F_2\) as \(\F_2\)-vector spaces and
@@ -1027,36 +1074,44 @@ is minimal and tiny. Indeed \(x,y\) are parameters by finiteness over
 Its class \([\alpha]\ne 1\) witnesses failure of \VW.
 
 \paragraph{Adjoining a power series variable.}
-Let \(C=\F_2[[x,y]]\times_{\F_2}\F_2[[z,w]]\). The ring \(C[[t]]\)
-has dimension three and depth two, since \(t\) is regular with quotient
+Let \(C=\F_2[[x,y]]\times_{\F_2}\F_2[[z,w]]\). The ring \(C[[s]]\)
+has dimension three and depth two, since \(s\) is regular with quotient
 \(C\). Thus \VW{} fails by Theorem~\ref{thm:failure}. To see the new
 entry explicitly, view elements as pairs of series agreeing after
 \(x,y,z,w\) are set to zero. Use
 \[
- q_1=(t,t),\qquad q_2=(x,z),\qquad u=(y,w),\qquad q_3=u^2 .
+ q_1=(s,s),\qquad q_2=(x,z),\qquad u=(y,w),\qquad q_3=u^2 .
 \]
-These \(q_i\) are parameters, as is seen modulo \(t\) in the finite
-product extension of \(C\). Take \(\zeta=(x,0)\). We have
+The pair \(q_1,q_2\) is regular because modulo \(s\) multiplication
+by \((x,z)\) is injective on each component. The \(q_i\) are parameters
+since modulo \(s\) the last two generate \((x,y^2)\) and \((z,w^2)\)
+on the two factors of the finite product extension of \(C\).
+Take \(\zeta=(x,0)\). We have
 \(\zeta u=(y,0)q_2\) and \(\zeta\notin(q_1,q_2,q_3)\), since modulo
-\(t\) the coefficients of \(x\) and \(z\) in the linear terms of a
+\(s\) the coefficients of \(x\) and \(z\) in the linear terms of a
 multiple of \(q_2\) must agree. The cycle
 \(\vb=(y^2,0)e_2-\zeta e_3\) therefore gives the perturbation of
 \eqref{eq:socle}. The local maps in Case~2 of Theorem~\ref{thm:failure}
 apply, and the new third entry of the first column of \(\partial'_2\)
 is \(-\zeta\).
 
-\paragraph{Computational verification.}
-The accompanying script \texttt{verify/verify.py} checks the perturbed
-differential identities and the distinguished entries symbolically for
-\(t=0\), \(2\le d\le 5\), and for \(1\le t<d\), \(3\le d\le 5\).
-In the latter range it also checks the local chain maps and inverse
-formulas as rational identities. It verifies the two-by-two adjugate
-identity and the scalar factor in the change of basis for \(\omega(P)\).
-Concrete checks include pairs of odd residues modulo \(16\), polynomials
-of degree at most two at the two rational points, the \(\F_4\) column
-above, and products of successive differential matrices in dimensions
-three and four. The arguments for support, finiteness, and arbitrary
-dimension are given in the proofs.
+\paragraph{Symbolic checks.}
+The accompanying script \texttt{verify/verify.py} checks the square of
+\(\partial'\) and the distinguished entries for \(t=0\), \(2\le d\le 5\),
+and for \(1\le t<d\), \(3\le d\le 5\). In the latter range it also
+checks the chain map and both inverse products after clearing
+denominators. These are polynomial calculations over \(\Z\) with
+\(z\) independent, retaining the error terms divisible by
+\(uz-\sum_{i=1}^t a_{0,i}y_i\) before imposing \eqref{eq:socle}.
+The formulas in Case~2(b) use no division by \(u\).
+
+For Proposition~\ref{prop:D} the script checks the adjugate identity
+and the scalar factorization in Step~3. Other tests include odd
+residues modulo \(16\), polynomials of degree at most two at the two
+rational points, the composition and field inverse in the \(\F_4\)
+example, and products of successive differentials in dimensions three
+and four. The proofs establish exactness on \(U\), nonmembership in
+parameter ideals, finiteness, and the general statements.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -1134,6 +1189,13 @@ Duke Math. J. \textbf{174} (2025), no.~2, 287--312,
 M.~E. Walker,
 \doi{10.4007/annals.2017.186.2.6}{Total Betti numbers of modules of finite projective dimension},
 Ann. of Math. (2) \textbf{186} (2017), no.~2, 641--646.
+
+\bibitem[Wei94]{Wei94}
+C.~A. Weibel,
+\doi{10.1017/CBO9781139644136.008}{Lie Algebra Homology and Cohomology},
+in \emph{An Introduction to Homological Algebra}, Cambridge Studies in
+Advanced Mathematics, vol.~38, Cambridge University Press, Cambridge,
+1994, 216--253.
 
 \bibitem[WP26]{WP26} P. Wu and Q. Peng, \emph{Equality in Avramov's Total Rank Conjecture Across All Characteristics and the Cohen--Macaulay Dichotomy for VandeBogert--Walker's Conjecture}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25223652}{doi:10.5281/zenodo.25223652}.
 \end{thebibliography}
