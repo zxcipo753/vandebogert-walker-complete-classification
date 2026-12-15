@@ -1,0 +1,35 @@
+{
+  "title": "Complete Classification of Local Rings Satisfying the VandeBogert--Walker Koszul Equality Property",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publisher": "Zenodo",
+  "publication_date": "2026-12-15",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>We give a complete, characteristic-free classification of all commutative Noetherian local rings (<em>R</em>, <strong>m</strong>, <em>k</em>) of Krull dimension <em>d</em> &ge; 0 satisfying the VandeBogert&ndash;Walker Koszul equality property (VW): every finite free complex concentrated in degrees 0, &hellip;, <em>d</em> with nonzero finite-length homology and total rank 2<sup><em>d</em></sup> is isomorphic to a Koszul complex on a system of parameters.</p><p>In dimensions <em>d</em> &le; 1, property (VW) holds unconditionally for every local ring. In all dimensions <em>d</em> &ge; 3, property (VW) holds if and only if <em>R</em> is Cohen&ndash;Macaulay; failure for every non-Cohen&ndash;Macaulay ring of dimension <em>d</em> &ge; 3 and every depth-zero ring of dimension <em>d</em> &ge; 2 is proved uniformly via an exterior-algebra perturbation of a Koszul complex equipped with explicit local chain isomorphisms on the punctured spectrum.</p><p>In dimension <em>d</em> = 2, depth-zero rings always fail (VW), whereas for depth-one rings every tiny complex of total rank 4 carries a canonical quasi-isomorphism invariant in <em>S</em><sup>&times;</sup>/<em>R</em><sup>&times;</sup>, where <em>S</em> = &Gamma;(Spec(<em>R</em>) &setminus; {<strong>m</strong>}, <em>O</em><sub><em>R</em></sub>), realizing every coset and vanishing precisely for Koszul complexes. We prove that a two-dimensional local ring satisfies (VW) if and only if either <em>R</em> is Cohen&ndash;Macaulay, or depth <em>R</em> = 1 and the completion of <em>R</em> is a fiber product over <strong>F</strong><sub>2</sub> of <em>r</em> &ge; 2 two-dimensional complete Cohen&ndash;Macaulay local rings with residue field <strong>F</strong><sub>2</sub>. Explicit non-Cohen&ndash;Macaulay examples satisfying (VW) are constructed in equicharacteristic 2, in mixed characteristic (0, 2), and as non-complete two-dimensional Noetherian local domains of depth 1. Consequently, for any local ring of dimension <em>d</em> &ge; 2 with <em>d</em> &ge; 3, residue field distinct from <strong>F</strong><sub>2</sub>, analytic irreducibility, depth 0, or non-zero <strong>m</strong>&middot;<em>H</em><sup>1</sup><sub><strong>m</strong></sub>(<em>R</em>), property (VW) characterizes the Cohen&ndash;Macaulay condition.</p>",
+  "keywords": [
+    "total rank conjecture",
+    "Koszul complexes",
+    "Cohen–Macaulay rings",
+    "local cohomology",
+    "tiny complexes",
+    "fiber products"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/vandebogert-walker-complete-classification",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

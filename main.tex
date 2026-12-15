@@ -1,0 +1,1140 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,62,94}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={Complete Classification of Local Rings Satisfying the VandeBogert--Walker Koszul Equality Property},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{mainprop}[mainthm]{Proposition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=*,itemsep=3pt,topsep=4pt,parsep=0pt}
+\setlist[enumerate,2]{label=\textup{(\roman*)},leftmargin=*,itemsep=3pt}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\depth}{depth}
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\Min}{Min}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\pd}{pd}
+\DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Rh}{\widehat R}
+\newcommand{\Sh}{\widehat S}
+\newcommand{\Uh}{\widehat U}
+\newcommand{\vb}{\mathbf v}
+\newcommand{\wb}{\mathbf w}
+\newcommand{\VW}{\ensuremath{(\mathrm{VW})}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+
+\title{Complete Classification of Local Rings Satisfying the VandeBogert--Walker Koszul Equality Property}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify the Noetherian local rings of dimension \(d\) over which every
+tiny complex of total rank \(2^d\) is a Koszul complex on a system of
+parameters. This holds for every ring of dimension at most one and
+precisely for the Cohen--Macaulay rings in dimension at least three.
+In dimension two the additional rings are exactly those whose completions
+are fiber products of two or more two-dimensional Cohen--Macaulay local
+rings over their common residue field \(\F_2\). At depth one in dimension
+two, a unit on the punctured spectrum, taken modulo the units of the
+ring, measures the obstruction for an individual complex. Every class
+occurs. In higher dimensions we perturb a Koszul differential while
+preserving its first map and its local isomorphism type off the closed point.
+\end{abstract}
+
+\section{Introduction and main results}
+
+A system of parameters in a \(d\)-dimensional local ring gives a free
+complex of total rank \(2^d\) with finite-length homology. When do these
+numerical and support conditions determine the differentials up to a
+choice of parameters and bases?
+
+Let \((R,\m,k)\) be a commutative Noetherian local ring of dimension \(d\)
+and depth \(t\). Following VandeBogert and Walker
+\cite[Definition~1.5]{VW25}, we call a complex
+\[
+ P=(0\longrightarrow P_d\longrightarrow\cdots
+          \longrightarrow P_1\xrightarrow{\partial_1}P_0
+          \longrightarrow 0),\qquad P_j=R^{b_j},
+\]
+\emph{tiny} if each \(H_j(P)\) has finite length and at least one is
+nonzero. Write \(b(P)=\sum_{j=0}^d b_j\). We say that \(R\) has the
+\emph{VandeBogert--Walker Koszul equality property} \VW{} if every tiny
+\(P\) with \(b(P)=2^d\) is isomorphic as a chain complex to
+\(K(x_1,\ldots,x_d;R)\) for some system of parameters. This is the
+equality assertion of the extended total rank conjecture
+\cite[Conjecture~1.11]{VW25}.
+
+Walker \cite[Theorems~2 and~2.4]{Wal17} proved the total rank bound for
+finite-length modules of finite projective dimension in odd prime
+characteristic and over complete intersections with \(2\) invertible,
+and determined the equality case over quasi-Roberts rings with \(2\)
+invertible. For tiny complexes the bound \(b(P)\ge 2^d\) follows over
+rings containing a field from \cite[Theorems~1.7 and~1.9]{VW25}, in
+mixed characteristic \((0,p)\) for \(p>2\) from
+\cite[Corollary~2.11]{Ma26}, and in mixed characteristic \((0,2)\)
+from \cite[Theorem~1.1]{PW26}.
+
+At equality the ranks \(b_j=\binom dj\) are forced in every degree
+\cite[Theorem~A]{WP26}. Theorem~B of \cite{WP26} proves \VW{} over
+all Cohen--Macaulay local rings and gives two-dimensional counterexamples
+in each characteristic. It leaves open which individual rings outside
+the Cohen--Macaulay case satisfy \VW{}. We answer this question.
+
+Write \(\Rh\) for the \(\m\)-adic completion and put
+\[
+ U=\Spec R\setminus\{\m\},\qquad S=\Gamma(U,\OO_U).
+\]
+At positive depth we identify \(R\) with its image in \(S\). All fiber
+products over a residue field below use the residue maps.
+
+\begin{mainthm}\label{thm:A}
+Let \(R\) be as above, in arbitrary characteristic, with \(d\ge 0\)
+and \(0\le t\le d\).
+\begin{enumerate}
+\item If \(d\le 1\), then \(R\) satisfies \VW.
+\item If \(d\ge 3\), then \(R\) satisfies \VW{} if and only if \(R\)
+is Cohen--Macaulay.
+\item If \(d=2\), the following conditions are equivalent.
+\begin{enumerate}
+\item \(R\) satisfies \VW.
+\item Either \(R\) is Cohen--Macaulay, or \(t=1\) and \(S^\times=R^\times\).
+\item Either \(R\) is Cohen--Macaulay, or \(t=1\), \(k\cong\F_2\),
+\(S\) is finite as an \(R\)-module, and
+\[
+ \Jac(S)=\m,\qquad S/\m\cong\F_2^r\quad\text{for some }r\ge 2.
+\]
+\item Either \(R\) is Cohen--Macaulay, or
+\[
+ \Rh\cong B_1\times_{\F_2}B_2\times_{\F_2}\cdots\times_{\F_2}B_r
+ \qquad (r\ge 2),
+\]
+where each \(B_i\) is a two-dimensional complete Cohen--Macaulay local
+ring with residue field \(\F_2\).
+\end{enumerate}
+\end{enumerate}
+Moreover, whenever \VW{} fails, there is a minimal tiny complex \(P\)
+with \(b_j=\binom dj\) for \(0\le j\le d\) and \(H_0(P)\ne 0\) which
+is not quasi-isomorphic, even up to a shift, to the Koszul complex on
+any finite sequence in \(R\).
+\end{mainthm}
+
+\begin{maincor}\label{cor:B}
+Suppose \(d\ge 2\). Then \(R\) satisfies \VW{} if and only if it is
+Cohen--Macaulay whenever at least one of the following holds.
+\begin{enumerate}
+\item \(d\ge 3\) or \(k\not\cong\F_2\).
+\item \(R\) is analytically irreducible or is a Henselian local domain
+\textup{(}in particular, a complete local domain\textup{)}.
+\item \(t=0\), \(\m H^1_\m(R)\ne 0\), or \(R\) is not Buchsbaum.
+\end{enumerate}
+\end{maincor}
+
+\begin{maincor}\label{cor:C}
+The following are two-dimensional Buchsbaum local rings of depth one
+satisfying \VW.
+\begin{enumerate}
+\item In equal characteristic two, the complete reduced ring
+\[
+ \F_2[[x,y]]\times_{\F_2}\F_2[[z,w]]
+ \cong \F_2[[x,y,z,w]]/\bigl((x,y)\cap(z,w)\bigr).
+\]
+\item In mixed characteristic \((0,2)\), the complete reduced rings
+\[
+ \Z_2[[x]]\times_{\F_2}\Z_2[[y]]
+ \quad\text{and}\quad
+ \Z_2[[x]]\times_{\F_2}\F_2[[y,z]],
+\]
+where \(\Z_2\) denotes the ring of \(2\)-adic integers.
+\item The noncomplete local domain \(\F_2+(\n_1\cap\n_2)\) in
+\(T=W^{-1}\F_2[x,y]\), where
+\[
+ W=\F_2[x,y]\setminus\bigl((x,y)\cup(x+1,y)\bigr),\quad
+ \n_1=(x,y)T,\quad \n_2=(x+1,y)T.
+\]
+\end{enumerate}
+\end{maincor}
+
+The reason for the exceptional residue field can already be seen in
+Corollary~\ref{cor:C}(1). A pair of units on the two components has
+residues \((1,1)\), so the units automatically agree at the closed
+point. The next result explains why precisely this gluing condition
+matters for complexes.
+
+\begin{mainprop}\label{prop:D}
+Suppose \(d=2\) and \(t=1\). Each tiny complex \(P\) of total rank
+four determines a canonical class
+\[
+                        \omega(P)\in S^\times/R^\times
+\]
+invariant under chain isomorphism and quasi-isomorphism. It equals
+\(1\) if and only if \(P\) is isomorphic, equivalently quasi-isomorphic,
+to a Koszul complex on a system of parameters. Every class occurs for
+a minimal tiny complex of total rank four.
+\end{mainprop}
+
+For a row \((a,b)\) generating a parameter ideal, the column
+\((-b,a)^{\mathsf t}\) generates its kernel on \(U\). A second
+differential giving exactness there must be a unit multiple of this
+column. The multiplier need not extend to a unit of \(R\). To analyze
+when it always extends, we first prove that equality of unit groups
+forces \(S\) to be finite over \(R\). This step is needed before one
+can apply the theory of semilocal rings with the same units
+\cite{DL02}. We give the short residue-field argument as well.
+
+In dimension at least three there is a different source of freedom.
+We can change the image of \(e_1\wedge e_2\) in a third coordinate.
+A socle element modulo a maximal regular sequence supplies the new
+entry. Section~\ref{sec:perturb} extends this change to all degrees
+and constructs changes of basis locally on \(U\).
+
+\section{Minimal complexes and low dimensions}\label{sec:minimal}
+
+Our differentials lower degree, and \(P[s]_j=P_{j-s}\) with the usual
+sign on the differential. By quasi-isomorphic we mean isomorphic in
+the derived category \(D(R)\). A finite free complex is \emph{minimal}
+if each differential has image in \(\m\) times its target. We use the
+standard facts about depth, regular sequences, and completion in
+\cite{BH98,Mat89}.
+
+\begin{lemma}\label{lem:min}
+For bounded minimal complexes of finite free \(R\)-modules, chain
+isomorphism, chain homotopy equivalence, and quasi-isomorphism are
+equivalent. Suppose such a complex \(P\) has nonzero homology, is
+concentrated in degrees \(0,\ldots,d\), and has \(P_0,P_d\ne 0\).
+If \(P\simeq K(u_1,\ldots,u_m;R)[s]\) in \(D(R)\), then all
+\(u_i\in\m\), \(s=0\), \(m=d\), and the complexes are chain isomorphic.
+If \(P\) is tiny, the \(u_i\) then form a system of parameters.
+\end{lemma}
+
+\begin{proof}
+A bounded complex of projectives admits only null-homotopic maps to
+acyclic complexes. Indeed, starting in the lowest degree, lift the
+map into the cycles through the preceding boundary map, then subtract
+this homotopy and continue in the next degree. Thus applying the Hom
+complex out of it to a quasi-isomorphism gives a quasi-isomorphism,
+by passage to the cone. It follows that maps between such complexes
+in \(D(R)\) are homotopy classes of chain maps. In particular a derived
+isomorphism has representatives \(f,g\) in opposite directions which
+are homotopy inverses.
+
+For minimal complexes reduction modulo \(\m\) makes both differentials
+zero, so \(f\otimes k\) and \(g\otimes k\) are inverse in each degree.
+Each \(f_j\) is therefore square with unit determinant. This gives a
+chain isomorphism, and the converse implications are immediate.
+
+A unit among the \(u_i\) makes the corresponding two-term Koszul
+factor contractible, contrary to the homology hypothesis. The shifted
+Koszul complex is consequently minimal. Its extreme nonzero degrees
+are \(s,s+m\), which must equal \(0,d\), respectively. This also
+applies when \(d=0\), with \(P_0=P_d\ne 0\) and the empty sequence.
+For a tiny \(P\), the quotient \(R/(u_1,\ldots,u_d)\) has finite length
+by comparison of zeroth homology, as required.
+\end{proof}
+
+For clarity, every tiny complex of total rank \(2^d\) is minimal.
+Indeed, a unit entry can be isolated by row and column operations.
+The complex identities then split off a direct summand
+\(0\to R\xrightarrow{1}R\to 0\). Its complement would be tiny of total
+rank \(2^d-2\), contradicting the total rank bound
+\cite[Corollary~1.2]{PW26}. Also, the New Intersection Theorem
+\cite{Rob89,Rob98} says that a bounded finite free complex with nonzero
+finite-length homology has at least \(d\) steps between its extreme
+nonzero terms. Thus both end terms of a tiny complex are nonzero.
+In dimension two we will check minimality directly from this last
+theorem.
+
+\subsection*{The Cohen--Macaulay case and dimensions zero and one}
+
+For every Cohen--Macaulay \(R\), the assertion \VW{} is precisely the
+forward implication of \cite[Theorem~B]{WP26}. Conversely, over any
+\(R\) a parameter Koszul complex has ranks \(\binom dj\), is contractible
+where any parameter is a unit, and has nonzero zeroth homology. It is
+therefore tiny of total rank \(2^d\).
+
+In dimension zero a complex of the indicated rank is just \(R\) in
+degree zero, the Koszul complex on the empty sequence. In dimension
+one let \(b_0+b_1=2\). Since \(R\) has infinite length, vanishing of
+either term would leave a free module of rank two as homology of
+infinite length. Thus the complex is \(0\to R\xrightarrow{a}R\to 0\).
+Nonexactness gives \(a\in\m\), and finite length of \(R/(a)\) gives
+\(\sqrt{(a)}=\m\). Hence \(a\) is a parameter. This proves
+Theorem~\ref{thm:A}(1) at both possible depths in dimension one.
+
+\section{An exterior-algebra perturbation of the Koszul complex}\label{sec:perturb}
+
+Write \(I_1(D)\) for the ideal generated by the entries of a matrix
+\(D\). This ideal is unchanged by invertible row and column operations,
+since each containment follows by expressing the new entries as linear
+combinations of the old ones. On a Koszul complex of length \(d\ge 2\),
+\[
+ I_1(\partial_2)=I_1(\partial_1)=(y_1,\ldots,y_d).
+\]
+Indeed, \(\partial_2(e_i\wedge e_j)=y_i e_j-y_j e_i\).
+We will keep \(\partial_1\) fixed and introduce an entry outside this
+ideal in \(\partial_2\). Adding a cycle to one column preserves the
+first relation \(\partial_1\partial_2=0\). The following construction
+propagates the change through the other differentials.
+
+\begin{theorem}\label{thm:exterior}
+Let \(A\) be a commutative ring, \(E=\bigoplus_{i=1}^d A e_i\) with
+\(d\ge 2\), and \(y_1,\ldots,y_d\in A\). On \(K=\bigwedge^\bullet E\)
+let \(\partial=\iota_{\sum_i y_i e_i^*}\) be the Koszul differential,
+and put \(\pi=\iota_{e_2^*}\circ\iota_{e_1^*}\).
+\begin{enumerate}
+\item If \(\vb\in\ker(\partial_1)\), set
+\[
+ \delta(\omega)=\vb\wedge\pi(\omega),\qquad \partial'=\partial+\delta .
+\]
+Then \(\delta^2=0\) and \(\partial\delta+\delta\partial=0\).
+Thus \((K,\partial')\) is a complex of ranks \(\binom dj\) with
+\(\partial'_1=\partial_1\).
+\item If \(\wb\in K_2\) satisfies \(\partial\wb=\vb\), put
+\[
+ c=\pi(\wb),\qquad N(\omega)=\wb\wedge\pi(\omega),\qquad
+ \Phi_{\wb}=\id_K+N .
+\]
+Then \(\partial\Phi_{\wb}=\Phi_{\wb}\partial'\) and \(N^2=cN\).
+If \(1+c\in A^\times\), the chain map
+\(\Phi_{\wb}\colon(K,\partial')\to(K,\partial)\) is an isomorphism with
+\[
+                 \Phi_{\wb}^{-1}=\id_K-(1+c)^{-1}N .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Our sign convention is
+\[
+ \partial(e_{i_1}\wedge\cdots\wedge e_{i_j})
+ =\sum_{\ell=1}^{j}(-1)^{\ell-1}y_{i_\ell}\,
+   e_{i_1}\wedge\cdots\wedge\widehat{e_{i_\ell}}\wedge\cdots\wedge e_{i_j}.
+\]
+Two contractions anticommute, as the two orders of deleting a pair of
+factors have opposite signs. Hence \(\partial\pi=\pi\partial\).
+For \(E'=\bigoplus_{i=3}^d A e_i\), the operator \(\pi\) extracts
+\(\eta\) from \(e_1\wedge e_2\wedge\eta\) with
+\(\eta\in\bigwedge^\bullet E'\), and kills the other basis wedges.
+
+In particular \(\pi(\omega)\in\bigwedge^\bullet E'\), so no term of
+\(\vb\wedge\pi(\omega)\) contains both \(e_1,e_2\). Thus
+\(\pi\delta=0\), giving \(\delta^2=0\). The derivation rule yields
+\[
+ \partial\delta(\omega)
+ =(\partial\vb)\wedge\pi(\omega)-\vb\wedge\partial\pi(\omega)
+ =-\vb\wedge\pi\partial(\omega)=-\delta\partial(\omega).
+\]
+This proves \((\partial')^2=0\), and \(\pi\) vanishes in degree one.
+
+For the second assertion, the even degree of \(\wb\) gives
+\[
+ \partial N(\omega)=\vb\wedge\pi(\omega)+\wb\wedge\pi\partial(\omega)
+                  =\delta(\omega)+N\partial(\omega).
+\]
+Since \(N\delta=0\), we get \(\partial(\id_K+N)=(\id_K+N)\partial'\).
+Write \(\wb=c\,e_1\wedge e_2+\wb'\) with \(\pi(\wb')=0\).
+Only the first summand contributes to \(\pi(\wb\wedge\pi(\omega))\),
+giving \(\pi N=c\pi\) and consequently \(N^2=cN\). The two proposed
+inverse maps commute, and their product differs from \(\id_K\) by
+\(\bigl(1-(1+c)^{-1}-c(1+c)^{-1}\bigr)N=0\).
+\end{proof}
+
+\begin{theorem}\label{thm:failure}
+Assume that \(d\ge 2\) and \(t=0\), or that \(d\ge 3\) and
+\(1\le t\le d-1\). There is a system of parameters \(y_1,\ldots,y_d\)
+and a perturbation \(P'=(K,\partial')\) of its Koszul complex as in
+Theorem~\ref{thm:exterior} such that \(P'\) is minimal and tiny, with
+\[
+ H_0(P')=R/(y_1,\ldots,y_d)\ne 0,\qquad
+ I_1(\partial'_2)\not\subseteq I_1(\partial'_1).
+\]
+In particular \(P'\) has ranks \(\binom dj\) and is not quasi-isomorphic
+to any shift of a Koszul complex.
+\end{theorem}
+
+\begin{proof}
+In both cases write \(Q=(y_1,\ldots,y_d)\) for the parameter ideal to
+be chosen. The first differential will be unchanged, so it suffices
+for tininess to check exactness at every \(\p\in U\). Indeed, a finite
+module supported at the closed point has finite length.
+
+\smallskip
+\noindent\emph{Case 1. \(d\ge 2\) and \(t=0\).}
+Choose a nonzero socle element \(z\in(0:_R\m)\), which exists since
+\(\m\in\Ass R\). It belongs to \(\m\), for a unit in the socle would
+give \(\m=0\). Take any system of parameters \(x_1,\ldots,x_d\).
+Krull's intersection theorem gives \(M\ge 1\) with \(z\notin\m^M\).
+Set \(y_i=x_i^M\), so \(Q\) is \(\m\)-primary and \(z\notin Q\).
+
+The element \(\vb=-ze_1\) is a cycle since \(zy_1=0\). The resulting
+perturbation is minimal, as all entries lie in \(Q+(z)\subseteq\m\).
+At every \(\p\in U\) some element of \(\m\setminus\p\) annihilates \(z\).
+Thus \(P'_{\p}\) is the original Koszul complex there, contractible
+because \(QR_\p=R_\p\). Finally
+\[
+ \partial'_2(e_1\wedge e_2)=(-y_2-z)e_1+y_1e_2 .
+\]
+Its first coordinate is outside \(Q=I_1(\partial'_1)\).
+
+\smallskip
+\noindent\emph{Case 2. \(d\ge 3\) and \(1\le t\le d-1\).}
+We first choose a maximal regular sequence \(y_1,\ldots,y_t\) that is
+part of a system of parameters. After \(i<t\) choices the quotient
+\(R_i=R/(y_1,\ldots,y_i)\) has depth \(t-i>0\). Its maximal ideal is
+therefore outside the finite set \(\Ass R_i\). By prime avoidance choose
+the image of \(y_{i+1}\) in that maximal ideal outside all associated
+primes. It is regular and avoids every minimal prime. Thus dimension
+drops by at least one, since a chain of primes containing the element
+can be extended downwards by a minimal prime. It drops by at most one
+by the height theorem, applied after adjoining lifts of a system of
+parameters of the quotient. Depth drops by one by regularity. This
+proves the induction, beginning with \(R_0=R\).
+
+Set \(L=(y_1,\ldots,y_t)\). Now \(\overline R=R/L\) has dimension
+\(d-t>0\) and depth zero, so the sequence is maximal. Extend it to a
+system of parameters with \(x_{t+1},\ldots,x_d\), and lift a nonzero
+socle element of \(\overline R\) to
+\[
+                       z\in(L:_R\m)\setminus L .
+\]
+We have \(z\in\m\), since otherwise \(L=\m\) in contradiction to \(t<d\).
+By Krull's intersection theorem \emph{in \(\overline R\)}, choose
+\(M\ge 1\) with \(\bar z\notin(\m/L)^M\). Put
+\[
+ y_j=x_j^M\quad(t<j<d),\qquad u=x_d^M,\qquad y_d=u^2 .
+\]
+Then \(\sqrt Q=\sqrt{(y_1,\ldots,y_{d-1},u)}=\m\) and \(z\notin Q\),
+since \(Q/L\subseteq(\m/L)^M\).
+
+The square in the last parameter allows us to keep all the other
+coefficients of the cycle divisible by \(u\). Indeed, \(zu\in L\),
+so we may write
+\begin{equation}\label{eq:socle}
+ zu=\sum_{i=1}^t a_{0,i}y_i,\qquad
+ a_i=u a_{0,i},\qquad
+ \vb=\sum_{i=1}^t a_i e_i-z e_d .
+\end{equation}
+We have \(\partial\vb=u(zu)-zu^2=0\). All coefficients of \(\vb\)
+lie in \(\m\), so Theorem~\ref{thm:exterior} gives a minimal complex
+\(P'\). To verify exactness fix \(\p\in U\). We work over \(R_\p\)
+and exhibit a primitive \(\wb\) of \(\vb\) with \(1+\pi(\wb)\) a unit.
+
+\smallskip
+\noindent\emph{(a) Suppose \(u\notin\p\).} Take
+\[
+ \wb=-\sum_{i=1}^t\frac{a_{0,i}}u\,e_i\wedge e_d .
+\]
+Since \(\partial(e_i\wedge e_d)=y_i e_d-u^2e_i\), we have
+\[
+ \partial\wb=-\frac{\sum_{i=1}^t a_{0,i}y_i}{u}e_d
+                  +\sum_{i=1}^t u a_{0,i}e_i=\vb .
+\]
+Every term contains \(e_d\) and \(d\ge 3\), so \(c=\pi(\wb)=0\).
+
+\smallskip
+\noindent\emph{(b) Suppose \(u\in\p\).} Some \(y_r\notin\p\) with
+\(1\le r<d\), by the radical equality above. Set
+\[
+      \wb=-y_r^{-1}\vb\wedge e_r .
+\]
+As \(\partial(\vb\wedge e_r)=-y_r\vb\), we have \(\partial\wb=\vb\).
+Reading off the \(e_1\wedge e_2\) coefficient gives
+\[
+ c=\pi(\wb)=
+ \begin{cases}
+  0          & r=1,\ t=1,\\
+  a_2/y_1    & r=1,\ t\ge 2,\\
+  -a_1/y_2   & r=2,\\
+  0          & r\ge 3 .
+ \end{cases}
+\]
+In particular, \(c\in uR_\p\subseteq\p R_\p\) by \eqref{eq:socle}.
+Thus \(1+c\in R_\p^\times\).
+
+In either case \(\Phi_{\wb}\) identifies \(P'_\p\) with the contractible
+parameter Koszul complex over \(R_\p\). This proves tininess. Since
+\(d\ge 3\), the unperturbed column \(y_1e_2-y_2e_1\) has zero
+\(e_d\)-coordinate. The same coordinate of
+\[
+             \partial'_2(e_1\wedge e_2)=y_1e_2-y_2e_1+\vb
+\]
+is exactly \(-z\). Hence \(-z\in I_1(\partial'_2)\setminus I_1(\partial'_1)\).
+
+In both cases \(b(P')=\sum_j\binom dj=2^d\). The inequality of entry
+ideals precludes a chain isomorphism to a Koszul complex. Both end
+terms are free of rank one, so Lemma~\ref{lem:min} also excludes every
+shift in \(D(R)\).
+\end{proof}
+
+Together with the Cohen--Macaulay case, this proves
+Theorem~\ref{thm:A}(2) and deals with depth zero in part~(3).
+
+\section{Dimension two and the unit-class obstruction}\label{sec:two}
+
+Assume first that \(d=2\) and \(t=1\). For any system of parameters
+\(x,y\) the cover \(U=D(x)\cup D(y)\) identifies
+\[
+ S=\ker\bigl(R_x\oplus R_y\xrightarrow{(f,g)\mapsto f-g}R_{xy}\bigr).
+\]
+The \v{C}ech complex on \(x,y\) computes local cohomology with support
+in \(\m\). Since \(H^0_\m(R)=0\) and \(H^1_\m(R)\ne 0\), it gives
+\begin{equation}\label{eq:sections}
+ 0\longrightarrow R\longrightarrow S\longrightarrow H^1_\m(R)
+   \longrightarrow 0 .
+\end{equation}
+In particular \(R\subsetneq S\). Each \(s\in S\) satisfies
+\(\m^N s\subseteq R\) for some \(N\), since the quotient is
+\(\m\)-torsion. Concretely, if \(s=(f/x^a,g/y^b)\), take \(h\)
+with \((xy)^h(y^b f-x^a g)=0\). Then \(x^{a+h}s=x^h f\) and
+\(y^{b+h}s=y^h g\) in \(S\), which gives the same assertion.
+
+\begin{lemma}\label{lem:units}
+One has \(R\cap S^\times=R^\times\).
+\end{lemma}
+
+\begin{proof}
+An element \(u\in R\cap S^\times\) is a unit at every prime in \(U\).
+If \(u\in\m\), then \(\sqrt{(u)}=\m\), contrary to the principal ideal
+theorem since \(\operatorname{ht}\m=2\). The other inclusion is clear.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:D} and of
+\textup{(i)} \(\Longleftrightarrow\) \textup{(ii)} in Theorem~\ref{thm:A}\textup{(3)}]
+Let \(P\) be tiny with \(b(P)=4\).
+
+\smallskip
+\noindent\emph{Step 1. Ranks and minimality.}
+Localization at any \(\p\in U\) gives a bounded exact complex of free
+modules. It splits, starting at the surjection onto the degree-zero
+term, so its Euler characteristic of ranks is zero. Thus
+\[
+ b_0-b_1+b_2=0,\qquad b_0+b_1+b_2=4,
+ \qquad\text{whence}\qquad b_1=2,\quad b_0+b_2=2.
+\]
+If either end term vanished, a shift would give a complex of length
+at most one with the same nonzero finite-length homology up to shift.
+This contradicts the New Intersection Theorem \cite{Rob89,Rob98}.
+Thus \(b_0=b_2=1\). A unit entry in either map would split off a
+contractible pair and remove one end term, again contradicting that
+theorem. Consequently in suitable bases
+\begin{equation}\label{eq:column}
+ P=\left(0\longrightarrow R
+   \xrightarrow{\left(\begin{smallmatrix}c\\ f\end{smallmatrix}\right)}
+   R^2\xrightarrow{(a\;\;b)}R\longrightarrow 0\right),
+ \qquad a,b,c,f\in\m,\quad ac+bf=0 .
+\end{equation}
+Since \(H_0(P)=R/(a,b)\) has finite length, \(a,b\) are parameters.
+
+\smallskip
+\noindent\emph{Step 2. The unit on \(U\).}
+Write \(v(a,b)=(-b,a)^{\mathsf t}\). Over \(R_a\) the kernel of
+\((a,b)\) is free on \(v(a,b)\), and
+\((c,f)^{\mathsf t}=(f/a)v(a,b)\). Exactness in degree one says that
+this column generates the kernel, so \(f/a\in R_a^\times\).
+Over \(R_b\) the corresponding multiplier is \(-c/b\in R_b^\times\).
+The relation \(ac+bf=0\) makes them equal in \(R_{ab}\). Both the
+multipliers and their inverses glue, giving a unique
+\begin{equation}\label{eq:unit}
+ u=(f/a,-c/b)\in S^\times,\qquad (c,f)^{\mathsf t}=u\,v(a,b)
+       \quad\text{in }S^2 .
+\end{equation}
+Denote this presentation by \(P(a,b;u)\) and set \(\omega(P)=[u]\).
+
+\smallskip
+\noindent\emph{Step 3. Independence of bases and the Koszul criterion.}
+Let \(P(a',b';u')\to P(a,b;u)\) be a chain isomorphism with matrices
+\(\lambda,M,\mu\) in degrees \(0,1,2\), respectively. Thus
+\(\lambda,\mu\in R^\times\), \(M\in\GL_2(R)\), and
+\[
+ (a',b')=\lambda^{-1}(a,b)M,\qquad
+                u'Mv(a',b')=\mu u\,v(a,b).
+\]
+For \(M=\left(\begin{smallmatrix}p&q\\r&s\end{smallmatrix}\right)\)
+the two-by-two adjugate identity gives
+\[
+ Mv(a',b')=\lambda^{-1}
+ \begin{pmatrix}p&q\\r&s\end{pmatrix}
+ \begin{pmatrix}-qa-sb\\pa+rb\end{pmatrix}
+ =\lambda^{-1}\det(M)\,v(a,b).
+\]
+Hence \(u'\lambda^{-1}\det(M)-\mu u\) kills \(v(a,b)\). Restriction to
+\(D(a)\) and \(D(b)\) shows that this scalar vanishes in \(S\), since
+on each open one coordinate of \(v(a,b)\) is a unit. It follows that
+\[
+                       u'u^{-1}=\mu\lambda\det(M)^{-1}\in R^\times .
+\]
+This proves independence of all choices and invariance under chain
+isomorphism, hence also under quasi-isomorphism by Lemma~\ref{lem:min}.
+
+A parameter Koszul complex has multiplier \(1\) in its standard bases.
+Conversely, if \([u]=1\), then \(u\in R^\times\) and the column identity
+in \eqref{eq:unit} holds over \(R\) by injectivity in \eqref{eq:sections}.
+The identity in degrees zero and one and multiplication by \(u^{-1}\)
+in degree two give a chain isomorphism \(K(a,b;R)\to P\).
+
+\smallskip
+\noindent\emph{Step 4. Realizing every unit class.}
+Given \(u\in S^\times\), choose \(N\ge 1\) with \(\m^Nu\subseteq R\).
+For the parameters \(x,y\) above let
+\[
+ a=x^{N+1},\qquad b=y^{N+1},\qquad
+ c=-y(uy^N),\qquad f=x(ux^N).
+\]
+All four entries belong to \(\m\), and \(ac+bf=0\) holds in \(S\),
+hence in \(R\). Formula \eqref{eq:column} defines a minimal complex
+with \(H_0=R/(a,b)\ne 0\) of finite length. On both \(D(a)=D(x)\)
+and \(D(b)=D(y)\) the column is a unit multiple of \(v(a,b)\). The
+complex is therefore locally isomorphic there to the exact Koszul
+complex. It is tiny, and its class is \([u]\).
+
+This proves Proposition~\ref{prop:D}. In depth one it gives
+\(\VW\) exactly when \(S^\times=R^\times\). The depth-zero case of
+Theorem~\ref{thm:failure} and the Cohen--Macaulay case in
+Section~\ref{sec:minimal} prove the stated equivalence in all depths.
+\end{proof}
+
+\subsection*{Passage to the completion}
+
+Put \(A=\Rh\), \(\m_A=\m A\), \(\Uh=\Spec A\setminus\{\m_A\}\), and
+\(\Sh=\Gamma(\Uh,\OO_{\Uh})\). This notation for \(\Sh\) does not
+presuppose that \(S\) is finite. Completion preserves dimension and
+depth, so the preceding observations apply also to \(A\).
+
+\begin{lemma}\label{lem:completion}
+For \(d=2\) and \(t=1\),
+\[
+                    S^\times=R^\times
+            \quad\Longleftrightarrow\quad \Sh^\times=A^\times .
+\]
+\end{lemma}
+
+\begin{proof}
+Flat base change of the kernel defining \(S\) gives a ring isomorphism
+\(S\otimes_R A\cong\Sh\). For every \(\m\)-torsion module \(V\) the
+natural map \(V\to V\otimes_R A\) is an isomorphism. Indeed, this
+holds for modules killed by \(\m^j\) because \(R/\m^j\cong A/\m_A^j\),
+and one then takes the union over \(j\). Applying this to \(S/R\)
+gives a canonical isomorphism
+\begin{equation}\label{eq:basechange}
+                  S/R\xrightarrow{\ \sim\ }\Sh/A .
+\end{equation}
+By faithful flatness \(S\) embeds in \(\Sh\), and \eqref{eq:basechange}
+gives \(\Sh=S+A\) and \(S\cap A=R\). If \(\Sh^\times=A^\times\),
+every unit of \(S\) and its inverse therefore belong to \(R\).
+
+Conversely, suppose \(\hat u\in\Sh^\times\setminus A^\times\).
+Lemma~\ref{lem:units} for \(A\) gives \(\hat u\notin A\). Choose
+\(N\ge 1\) with \(\m_A^N\hat u^{-1}\subseteq A\). Write
+\(\hat u=s+\hat r\) with \(s\in S\) and \(\hat r\in A\), and choose
+\(r\in R\) with \(r-\hat r\in\m_A^{N+1}\). Then \(u=s+r\) is outside
+\(A\), yet
+\[
+ u\hat u^{-1}=1+(r-\hat r)\hat u^{-1}\in 1+\m_A\subseteq A^\times .
+\]
+Hence \(u\) is a unit in \(\Sh\). Multiplication by \(u\) on \(S\)
+becomes an isomorphism after tensoring with \(A\). Faithful flatness
+annihilates neither a nonzero kernel nor a nonzero cokernel, even
+without a finiteness assumption. Thus \(u\in S^\times\setminus R^\times\).
+\end{proof}
+
+\subsection*{Finiteness of the ring of sections}
+
+The quotient \(\Sh/A\) is torsion at the closed point, but there need
+not be a uniform bound on the powers of \(\m_A\) killing its elements.
+A one-dimensional associated prime accounts for this difficulty. A
+minimal such prime gives an isolated point of \(\Uh\), while an embedded
+one supplies square-zero sections with arbitrarily large denominators.
+In either case the extra sections yield extra units.
+
+\begin{lemma}\label{lem:finite}
+Let \(A\) be a two-dimensional complete Noetherian local ring of depth
+one. If \(\Sh^\times=A^\times\), then no \(\q\in\Ass A\) has
+\(\dim A/\q=1\). In particular, \(\Sh\) is module-finite over \(A\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(\q\in\Ass A\) and \(\dim A/\q=1\).
+
+\smallskip
+\noindent\emph{Case A. The prime \(\q\) is minimal.}
+There is another minimal prime since \(\dim A=2\). For each minimal
+prime distinct from \(\q\), take an element in that prime outside
+\(\q\), and let \(h\) be their product. Then \(h\in\m_A\setminus\q\).
+Every prime avoiding \(h\) contains \(\q\), and the only primes
+containing \(\q\) are \(\q\) and \(\m_A\). Consequently
+\[
+                   D(h)=\{\q\}=V(\q)\cap\Uh .
+\]
+This point is both open and closed in \(\Uh\). Its ring of sections
+is \(A_h=A_\q\), since \(A_h\) has just one prime. Thus
+\[
+       \Sh=A_\q\times\Gamma(\Uh\setminus\{\q\},\OO_{\Uh}).
+\]
+The pair \((h,1)\) is a unit. If it came from \(a\in A^\times\),
+then \(a-h\) would vanish in \(A_\q\) and hence belong to \(\q\).
+This would put \(a\) in \(\m_A\), a contradiction.
+
+\smallskip
+\noindent\emph{Case B. The prime \(\q\) is embedded.}
+Choose \(0\ne z\in A\) with \(\ann_A(z)=\q\), a minimal prime
+\(\p\subsetneq\q\), and \(s\in\q\setminus\p\).
+Since \(sz=0\) and \(s\notin\p\), we have \(z\in\p\subseteq\q\),
+so \(z^2=0\).
+
+By prime avoidance take \(y\in\m_A\) outside \(\q\) and all minimal
+primes of \(A\). Every prime \(\mathfrak r\) minimal over \((y)\)
+has height exactly one, by this choice and the principal ideal theorem.
+In particular \(\mathfrak r\ne\m_A\). It cannot contain \(\q\), for
+then \(y\notin\q\) would give
+\(\q\subsetneq\mathfrak r\subsetneq\m_A\), contrary to
+\(\dim A/\q=1\). By prime avoidance take \(x\in\q\) outside every
+prime minimal over \((y)\). Every prime containing \(x,y\) then
+strictly contains a height-one prime, and hence is \(\m_A\).
+Thus \(D(x),D(y)\) cover \(\Uh\).
+
+Now \(xz=0\), so \(z=0\) in \(A_x\). For every \(m\ge 1\) we obtain
+a section
+\[
+ w_m=(0,z/y^m)\in\ker(A_x\oplus A_y\longrightarrow A_{xy})=\Sh,
+ \qquad w_m^2=0,\qquad y^m w_m=z .
+\]
+The last identity holds because the first coordinate of \(z\) is
+zero. Each \(1+w_m\) has inverse \(1-w_m\). Equality of unit groups
+would imply \(w_m\in A\) for every \(m\). As \(A\hookrightarrow\Sh\),
+this puts \(z\) in \(\bigcap_{m\ge 1}\m_A^m=0\), a contradiction.
+
+\smallskip
+\noindent\emph{Finiteness.}
+For \(\p\ne\m_A\) we have proved
+\begin{equation}\label{eq:depthbound}
+                 \depth A_\p+\dim(A/\p)\ge 2 .
+\end{equation}
+Indeed, when \(\dim A/\p=1\), the exclusion of associated primes gives
+\(\depth A_\p\ge 1\), and otherwise \(\dim A/\p=2\). This is the
+relevant case of Grothendieck's finiteness criterion
+\cite[Expos\'e~VIII, Corollaire~2.3]{SGA2}. We give the local duality
+argument.
+
+By Cohen's structure theorem write \(A=T/I\) with \(T\) a complete
+regular local ring of dimension \(n\) and maximal ideal \(\n\).
+For \(I\subseteq\mathfrak P\subsetneq\n\) put \(\p=\mathfrak P/I\).
+The regular local ring \(T_{\mathfrak P}\) has finite global dimension,
+and depth of \(A_\p\) over it equals \(\depth A_\p\).
+The Auslander--Buchsbaum formula and the dimension formula for \(T\)
+give
+\[
+ \begin{aligned}
+ \pd_{T_{\mathfrak P}} A_\p
+   &=\dim T_{\mathfrak P}-\depth A_\p\\
+   &=n-\bigl(\dim(A/\p)+\depth A_\p\bigr)\le n-2 .
+ \end{aligned}
+\]
+Thus \(\Ext_T^{n-1}(A,T)\) vanishes upon localization at every such
+\(\mathfrak P\), and also at primes not containing \(I\). It is finite
+and supported at most at \(\n\), hence has finite length. By local
+duality over \(T\) \cite[Chapter~3]{BH98}, its Matlis dual is
+\(H^1_{\m_A}(A)\). This dual also has finite length, as Matlis duality
+takes the residue field to itself. Now \(\Sh/A\cong H^1_{\m_A}(A)\)
+by \eqref{eq:sections} for \(A\), proving finiteness.
+\end{proof}
+
+\subsection*{The fiber product and its descent}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:A}]
+It remains to prove the structural equivalences in dimension two.
+They are automatic if \(R\) is Cohen--Macaulay, so suppose it is not.
+Continue to write \(A=\Rh\). We impose the depth-one hypothesis only
+when it has been established.
+
+\smallskip
+\noindent\emph{(ii) \(\Longrightarrow\) (iv).}
+By hypothesis \(t=1\). Lemmas~\ref{lem:completion} and~\ref{lem:finite}
+give \(\Sh^\times=A^\times\) and finiteness of \(\Sh\) over \(A\).
+Since \(A\) is complete local, its finite algebra \(\Sh\) is a product
+\[
+                  \Sh=\prod_{i=1}^r B_i
+\]
+of complete local rings \((B_i,\n_i,L_i)\). Indeed, the decomposition
+of the Artinian algebra \(\Sh/\m_A\Sh\) into local factors lifts by
+idempotent lifting. On each factor the \(\m_A\)-adic and maximal-ideal
+topologies agree, since \(\sqrt{\m_A B_i}=\n_i\). Each \(L_i\) is a
+finite extension of \(k\).
+
+For a system of parameters \(x,y\) of \(A\), the inclusions
+\(A_x\to\Sh_x\), \(A_y\to\Sh_y\) and \(A_{xy}\to\Sh_{xy}\) are
+isomorphisms because \(\Sh/A\) has finite length. The \v{C}ech complex
+for \(\Sh\) therefore reads
+\[
+                0\longrightarrow\Sh\longrightarrow A_x\oplus A_y
+                       \longrightarrow A_{xy}\longrightarrow 0 .
+\]
+It is exact at the first two nonzero terms by the definition of \(\Sh\).
+Consequently \(H^0_{\m_A}(\Sh)=H^1_{\m_A}(\Sh)=0\).
+Passing to each factor gives \(H^j_{\n_i}(B_i)=0\) for \(j=0,1\).
+Thus \(\depth B_i\ge 2\), while finiteness over \(A\) gives
+\(\dim B_i\le 2\). Each factor is Cohen--Macaulay of dimension two.
+
+We now give the local case of the semilocal unit-group argument of
+de Souza Doering and Lequain \cite[Theorems~1 and~3]{DL02}.
+Put \(J=\Jac(\Sh)=\prod_i\n_i\). Since \(1+J\subseteq\Sh^\times=A^\times\),
+we have \(J\subseteq A\). Its elements are nonunits, so \(J\subseteq\m_A\).
+The reverse inclusion holds by contraction of maximal ideals. Hence
+\begin{equation}\label{eq:radical}
+                J=\m_A,\qquad
+           A/J=k\ \lhook\joinrel\longrightarrow\
+           \Sh/J=\prod_{i=1}^r L_i .
+\end{equation}
+All units of the quotient by a Jacobson radical lift. Thus the
+diagonal map \(k^\times\to\prod_i L_i^\times\) is surjective.
+If \(r=1\), this forces \(L_1=k\) and hence \(\Sh=A\), whereas
+\(H^1_{\m_A}(A)\ne 0\). So \(r\ge 2\). A scalar \(b\in k^\times\)
+different from \(1\) would give a tuple \((b,1,\ldots,1)\) outside
+the diagonal image. It follows that \(k=\F_2\) and then that every
+\(L_i^\times\) is trivial, so each \(L_i=\F_2\).
+As \(A\) contains \(J\), it is the full inverse image of the diagonal
+in \(\F_2^r\). This is the claimed fiber product.
+
+\smallskip
+\noindent\emph{(iv) \(\Longrightarrow\) (ii).}
+Given the fiber product in (iv), set \(B=\prod_{i=1}^r B_i\).
+Here \(\m_A=\prod_i\n_i\), and differences of residues with the
+first residue give an exact sequence of \(A\)-modules
+\begin{equation}\label{eq:fiber}
+        0\longrightarrow A\longrightarrow B\longrightarrow
+               \F_2^{r-1}\longrightarrow 0 .
+\end{equation}
+In particular \(B\) is finite over \(A\). Since \(\m_A B_i=\n_i\)
+and every \(B_i\) has depth two, \(H^j_{\m_A}(B)=0\) for \(j=0,1\).
+The long exact sequence gives
+\[
+ H^0_{\m_A}(A)=0,\qquad H^1_{\m_A}(A)\cong\F_2^{r-1}\ne 0 .
+\]
+Thus \(\depth R=\depth A=1\). For parameters \(x,y\) of \(A\),
+localizing \eqref{eq:fiber} at \(x,y,xy\) identifies the corresponding
+localizations of \(A\) and \(B\). The same vanishing for \(B\) now
+identifies \(B\) with \(\ker(A_x\oplus A_y\to A_{xy})=\Sh\).
+Therefore
+\[
+ \Sh^\times=B^\times=\prod_i(1+\n_i)=1+\m_A=A^\times .
+\]
+Lemma~\ref{lem:completion} gives (ii).
+
+\smallskip
+\noindent\emph{(ii) and (iv) \(\Longrightarrow\) (iii).}
+Here \(t=1\), \(k=\F_2\), and by \eqref{eq:basechange} and
+\eqref{eq:fiber} we have \(S/R\cong\Sh/A\cong\F_2^{r-1}\).
+Hence \(S\) is finite over \(R\). In \(\Sh\),
+\(\m_A\subseteq\m\Sh\subseteq\Jac(\Sh)=\m_A\). Thus
+\((\m S/\m)\otimes_R A=0\), and faithful flatness gives
+\(\m S=\m\). Reduction modulo \(\m\) now yields
+\[
+ S/\m=S/\m S\xrightarrow{\ \sim\ }\Sh/\m\Sh
+             =\Sh/\m_A\cong\F_2^r .
+\]
+Every maximal ideal of \(S\) contracts to \(\m\) by integrality, and
+the displayed quotient has zero Jacobson radical. Thus \(\Jac(S)=\m\).
+
+\smallskip
+\noindent\emph{(iii) \(\Longrightarrow\) (ii).}
+Every unit of \(S\) maps to the unique unit of \(\F_2^r\). Hence
+it belongs to \(1+\m\subseteq R^\times\), proving equality.
+
+Finally, if \(d=2\), \(t=1\), and \VW{} fails, Step~4 of the proof of
+Proposition~\ref{prop:D} realizes a nonidentity class with ranks
+\((1,2,1)\) and nonzero \(H_0\). By Lemma~\ref{lem:min}, a derived
+isomorphism to any shifted Koszul complex would give a chain
+isomorphism to a parameter Koszul complex, contrary to that class.
+Theorem~\ref{thm:failure} supplies all other cases of the last
+assertion of Theorem~\ref{thm:A}.
+\end{proof}
+
+\section{Corollaries, examples, and computational verification}\label{sec:examples}
+
+\subsection*{The Buchsbaum condition}
+
+We first record why, when \(d=2\) and \(t=1\),
+\begin{equation}\label{eq:buchsbaum}
+ R\ \text{is Buchsbaum}\quad\Longleftrightarrow\quad \m H^1_\m(R)=0 .
+\end{equation}
+By the weak-sequence criterion of St\"uckrad and Vogel \cite[Chapter~I]{SV86},
+the Buchsbaum condition means that for every system of parameters \(x,y\)
+one has
+\[
+                (0:_R x)=(0:_R\m),\qquad
+                ((x):_R y)=((x):_R\m).
+\]
+Here \(H^0_\m(R)=0\), so the first equality says that \(x\) is regular.
+For any regular first parameter \(x\), the cohomology sequence of
+multiplication by \(x^j\) identifies
+\begin{equation}\label{eq:ann}
+ H^0_\m(R/x^jR)\cong (0:_{H^1_\m(R)}x^j)\qquad(j\ge 1).
+\end{equation}
+If \(R\) is Buchsbaum, apply the second colon equality to \(x^j,y^h\)
+for every \(h\ge 1\). In \(R/x^jR\), the union of the kernels of
+\(y^h\) is \(H^0_\m(R/x^jR)\), since \((x^j,y)\) is \(\m\)-primary.
+Thus \(\m\) kills the left side of \eqref{eq:ann}. Taking the union
+on the right over \(j\) gives all of \(H^1_\m(R)\).
+
+Conversely, if \(\m H^1_\m(R)=0\), then \(\m S\subseteq R\) by
+\eqref{eq:sections}. Choose a nonzerodivisor \(c\in\m\). Multiplication
+by \(c\) is injective on \(S\subseteq R_x\oplus R_y\), so
+\(S\cong cS\subseteq R\) as modules and \(S\) is finite. As in the
+\v{C}ech calculation following Lemma~\ref{lem:finite}, \(S/R\) has
+finite length and \(H^0_\m(S)=H^1_\m(S)=0\). Thus \(S\) is a
+Cohen--Macaulay \(R\)-module of dimension two. Every system of parameters
+\(x,y\) of \(R\) is \(S\)-regular \cite[Chapter~2]{BH98}. In particular
+\(x\) is regular on \(R\subseteq S\). By \eqref{eq:ann} with \(j=1\),
+\(\m\) kills \(H^0_\m(R/xR)\), which contains the kernel of \(y\) on
+\(R/xR\). This proves the second colon equality and hence \eqref{eq:buchsbaum}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+Suppose \(d\ge 2\) and \(R\) satisfies \VW{} without being
+Cohen--Macaulay. Theorem~\ref{thm:A} forces \(d=2\), \(t=1\),
+\(k\cong\F_2\), and \(\m=\Jac(S)\). In particular \(\m S=\m\subseteq R\),
+so \(\m H^1_\m(R)=0\) by \eqref{eq:sections}, and \(R\) is Buchsbaum
+by \eqref{eq:buchsbaum}.
+
+The fiber product in Theorem~\ref{thm:A}(3)(iv) has nonzero elements
+supported in any two distinct factors, with product zero. In fact each
+factor contributes a minimal prime, since the punctured spectra of the
+factors form a disjoint union off the closed point by \eqref{eq:fiber}.
+Thus \(\Rh\) is not a domain.
+
+To deal separately with the Henselian case, suppose \(R\) is a domain.
+Restriction to the generic point embeds \(S\) in the fraction field of
+\(R\), as is also clear from the two localizations defining \(S\).
+If \(R\) were Henselian, the finite \(R\)-algebra \(S\) would split as a
+product of local rings. Being a domain, it would then be local. This
+contradicts \(S/\m\cong\F_2^r\) with \(r\ge 2\). These exclusions and
+the Cohen--Macaulay implication prove the corollary.
+\end{proof}
+
+\subsection*{Gluing two closed points}
+
+\begin{proof}[Proof of Corollary~\ref{cor:C}]
+For (1) and (2) let \(B_1,B_2\) be the two indicated factors, with
+maximal ideals \(\n_1,\n_2\). They are complete regular local domains
+of dimension two with residue field \(\F_2\). Write \(B=B_1\times B_2\)
+and \(R=B_1\times_{\F_2} B_2\). The ring \(R\) is reduced as a subring
+of \(B\), and local with maximal ideal \(\m=\n_1\times\n_2\), since
+a pair of common residue \(1\) has an inverse of the same residue.
+The difference of residues identifies \(B/R\) with \(\F_2\), so \(B\)
+is finite over \(R\). The Eakin--Nagata theorem \cite{Eak68} makes
+\(R\) Noetherian, and integrality gives \(\dim R=\dim B=2\).
+For every \(j\ge 1\),
+\(\m^j=\n_1^j\times\n_2^j\), as is seen by taking products supported
+in one factor at a time. Taking inverse limits of the corresponding
+fiber products of quotients proves completeness.
+
+In (1) the map from \(\F_2[[x,y,z,w]]\) to the two factors sets
+\(z,w\) and \(x,y\), respectively, equal to zero. Its kernel is
+\((x,y)\cap(z,w)\), and a pair of series with common constant term
+lifts to their sum minus that constant. In (2) the projection onto
+\(\Z_2[[x]]\) is surjective, so the ring has characteristic zero even
+when the second factor has characteristic two. In both (1) and (2),
+\eqref{eq:fiber} gives \(H^0_\m(R)=0\) and \(H^1_\m(R)\cong\F_2\).
+Thus \(R\) has depth one, is Buchsbaum by \eqref{eq:buchsbaum}, and
+satisfies \VW{} by Theorem~\ref{thm:A}(3)(iv).
+
+For (3) we identify two rational points of the affine plane, a
+finite-field instance of the gluing construction in
+\cite[Example~4.2]{Got81}. Let \(T,W,\n_1,\n_2\) be as in the statement.
+A prime of \(\F_2[x,y]\) disjoint from \(W\) is contained in one of
+\((x,y),(x+1,y)\) by prime avoidance. Hence \(T\) is a regular semilocal
+domain of dimension two with precisely the maximal ideals \(\n_1,\n_2\).
+Put
+\[
+ J=\n_1\cap\n_2=\Jac(T),\qquad R=\F_2+J\subset T .
+\]
+The Chinese remainder isomorphism \(T/J\cong\F_2\times\F_2\) sends
+\(R/J\) to the diagonal and \(x\) to \((0,1)\). Consequently
+\(T=R+Rx\), and \(T/R\cong\F_2\) as an \(R\)-module. In particular \(T\)
+is integral over \(R\), also seen from \(s^2-s\in J\) for all \(s\in T\).
+By Eakin--Nagata, \(R\) is Noetherian. It is a domain of dimension two
+by the inclusion and integrality. Every element outside \(J\) in \(R\)
+belongs to \(1+J\) and has inverse in \(1+J\), so \(R\) is local with
+maximal ideal \(J\). In fact
+\[
+                       T^\times=1+J=R^\times .
+\]
+
+The pair \(y,x(x+1)\) generates \(J\) over \(T\), as one sees modulo
+\(y\) by comaximality of \(x\) and \(x+1\). It is a \(T\)-regular
+sequence because \(T\) and \(T/yT\) are domains and \(x(x+1)\) is
+nonzero modulo \(y\). Its ideal in \(R\) is \(J\)-primary by lying
+over. Thus \(H^0_J(T)=H^1_J(T)=0\), and the sequence
+\(0\to R\to T\to\F_2\to 0\) gives \(H^0_J(R)=0\),
+\(H^1_J(R)\cong\F_2\). Localizing at either parameter kills \(T/R\),
+so the \v{C}ech kernel over \(R\) is the one over \(T\), namely \(T\).
+This proves \(S=T\). Now \eqref{eq:buchsbaum} and
+Theorem~\ref{thm:A}(3)(ii) give the assertions on Buchsbaumness and \VW.
+
+Finally \(J^jT=\n_1^j\cap\n_2^j\) by comaximality. Completing the
+finite module sequence above and using the Chinese remainder theorem
+identifies \(\Rh\) with the kernel of the difference of residues on
+\(\F_2[[x,y]]\times\F_2[[x+1,y]]\), where \(x+1\) is the local
+coordinate at the second point. This fiber product has zero divisors,
+so the domain \(R\) cannot be complete.
+\end{proof}
+
+\subsection*{Two ways equality can fail}
+
+\paragraph{A larger residue field on the punctured spectrum.}
+Take \(T=\F_4[[x,y]]\), \(\n=(x,y)T\), and \(R=\F_2+\n\), as in
+\cite[Example~4.4]{Got81}. This local domain is finite over
+\(\F_2[[x,y]]\), since it is a submodule of the finite free module
+\(T\) over that ring. Its dimension is two and its maximal ideal is
+\(\n\). Here \(T/R\cong\F_4/\F_2\) as \(\F_2\)-vector spaces and
+\(\n(T/R)=0\). The same cohomology and localization argument gives
+\(S=T\), \(H^0_\n(R)=0\), and \(H^1_\n(R)\cong T/R\). Thus \(R\)
+is Buchsbaum of depth one. Now \(S^\times/R^\times\cong\F_4^\times\)
+by reduction modulo \(\n\). For \(\alpha^2+\alpha+1=0\) in \(\F_4\),
+the complex
+\[
+ 0\longrightarrow R
+   \xrightarrow{\left(\begin{smallmatrix}\alpha y\\ \alpha x\end{smallmatrix}\right)}
+   R^2\xrightarrow{(x\;\;y)}R\longrightarrow 0
+\]
+is minimal and tiny. Indeed \(x,y\) are parameters by finiteness over
+\(\F_2[[x,y]]\), and the column is the Koszul column multiplied on
+\(U\) by \(\alpha\), a unit with inverse \(\alpha+1\).
+Its class \([\alpha]\ne 1\) witnesses failure of \VW.
+
+\paragraph{Adjoining a power series variable.}
+Let \(C=\F_2[[x,y]]\times_{\F_2}\F_2[[z,w]]\). The ring \(C[[t]]\)
+has dimension three and depth two, since \(t\) is regular with quotient
+\(C\). Thus \VW{} fails by Theorem~\ref{thm:failure}. To see the new
+entry explicitly, view elements as pairs of series agreeing after
+\(x,y,z,w\) are set to zero. Use
+\[
+ q_1=(t,t),\qquad q_2=(x,z),\qquad u=(y,w),\qquad q_3=u^2 .
+\]
+These \(q_i\) are parameters, as is seen modulo \(t\) in the finite
+product extension of \(C\). Take \(\zeta=(x,0)\). We have
+\(\zeta u=(y,0)q_2\) and \(\zeta\notin(q_1,q_2,q_3)\), since modulo
+\(t\) the coefficients of \(x\) and \(z\) in the linear terms of a
+multiple of \(q_2\) must agree. The cycle
+\(\vb=(y^2,0)e_2-\zeta e_3\) therefore gives the perturbation of
+\eqref{eq:socle}. The local maps in Case~2 of Theorem~\ref{thm:failure}
+apply, and the new third entry of the first column of \(\partial'_2\)
+is \(-\zeta\).
+
+\paragraph{Computational verification.}
+The accompanying script \texttt{verify/verify.py} checks the perturbed
+differential identities and the distinguished entries symbolically for
+\(t=0\), \(2\le d\le 5\), and for \(1\le t<d\), \(3\le d\le 5\).
+In the latter range it also checks the local chain maps and inverse
+formulas as rational identities. It verifies the two-by-two adjugate
+identity and the scalar factor in the change of basis for \(\omega(P)\).
+Concrete checks include pairs of odd residues modulo \(16\), polynomials
+of degree at most two at the two rational points, the \(\F_4\) column
+above, and products of successive differential matrices in dimensions
+three and four. The arguments for support, finiteness, and arbitrary
+dimension are given in the proofs.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{SGA2}
+\small
+\setlength{\itemsep}{3pt plus 1pt}
+
+\bibitem[BH98]{BH98}
+W. Bruns and J. Herzog,
+\doi{10.1017/CBO9780511608681}{Cohen--Macaulay Rings},
+revised ed., Cambridge Studies in Advanced Mathematics, vol.~39,
+Cambridge University Press, Cambridge, 1998.
+
+\bibitem[DL02]{DL02}
+A.~M. de Souza Doering and Y. Lequain,
+\doi{10.1016/S0022-4049(02)00019-1}{Extensions of semi-local rings sharing the same group of units},
+J. Pure Appl. Algebra \textbf{173} (2002), no.~3, 281--291.
+
+\bibitem[Eak68]{Eak68}
+P.~M. Eakin, Jr.,
+\doi{10.1007/BF01350720}{The converse to a well known theorem on Noetherian rings},
+Math. Ann. \textbf{177} (1968), no.~4, 278--282.
+
+\bibitem[Got81]{Got81}
+S. Goto,
+\doi{10.1017/S0027763000019449}{On Buchsbaum rings obtained by gluing},
+Nagoya Math. J. \textbf{83} (1981), 123--135.
+
+\bibitem[SGA2]{SGA2}
+A. Grothendieck,
+\href{https://arxiv.org/abs/math/0511279}{\emph{Cohomologie locale des faisceaux coh\'erents et th\'eor\`emes de Lefschetz locaux et globaux (SGA~2)}},
+with an expos\'e by M. Raynaud, Advanced Studies in Pure Mathematics,
+vol.~2, North-Holland, Amsterdam, 1968.
+
+\bibitem[Ma26]{Ma26}
+L. Ma,
+\href{https://lquanma1019.github.io/Lech.pdf}{\emph{Lech's conjecture in all characteristics}},
+preprint, 2026.
+
+\bibitem[Mat89]{Mat89}
+H. Matsumura, \doi{10.1017/CBO9781139171762}{Commutative Ring Theory},
+translated by M. Reid, corrected paperback ed., Cambridge Studies in
+Advanced Mathematics, vol.~8, Cambridge University Press, Cambridge, 1989.
+
+\bibitem[PW26]{PW26}
+Q. Peng and P. Wu, \emph{The Total Rank Conjecture in Mixed Characteristic \((0,2)\)},
+preprint, December 2026,
+\href{https://doi.org/10.5281/zenodo.25218053}{doi:10.5281/zenodo.25218053}.
+
+\bibitem[Rob89]{Rob89}
+P.~C. Roberts, \doi{10.1007/978-1-4612-3660-3_23}{Intersection theorems},
+in \emph{Commutative Algebra} (Berkeley, CA, 1987), Math. Sci. Res.
+Inst. Publ., vol.~15, Springer, New York, 1989, 417--436.
+
+\bibitem[Rob98]{Rob98}
+P.~C. Roberts,
+\doi{10.1017/CBO9780511529986}{Multiplicities and Chern Classes in Local Algebra},
+Cambridge Tracts in Mathematics, vol.~133, Cambridge University Press,
+Cambridge, 1998.
+
+\bibitem[SV86]{SV86}
+J. St\"uckrad and W. Vogel,
+\doi{10.1007/978-3-662-02500-0}{Buchsbaum Rings and Applications: An Interaction Between Algebra, Geometry and Topology},
+Springer, Berlin, 1986.
+
+\bibitem[VW25]{VW25}
+K. VandeBogert and M.~E. Walker,
+\emph{The total rank conjecture in characteristic \(2\)},
+Duke Math. J. \textbf{174} (2025), no.~2, 287--312,
+\href{https://doi.org/10.1215/00127094-2024-0027}{doi:10.1215/00127094-2024-0027},
+\href{https://arxiv.org/abs/2305.09771}{arXiv:2305.09771}.
+
+\bibitem[Wal17]{Wal17}
+M.~E. Walker,
+\doi{10.4007/annals.2017.186.2.6}{Total Betti numbers of modules of finite projective dimension},
+Ann. of Math. (2) \textbf{186} (2017), no.~2, 641--646.
+
+\bibitem[WP26]{WP26} P. Wu and Q. Peng, \emph{Equality in Avramov's Total Rank Conjecture Across All Characteristics and the Cohen--Macaulay Dichotomy for VandeBogert--Walker's Conjecture}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25223652}{doi:10.5281/zenodo.25223652}.
+\end{thebibliography}
+\end{document}
