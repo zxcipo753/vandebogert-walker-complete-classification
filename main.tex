@@ -2,13 +2,13 @@
 \usepackage[letterpaper,hmargin=1.12in,vmargin=1.06in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{enumitem}
-\usepackage{xcolor}
-\definecolor{ink}{RGB}{24,62,94}
-\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\usepackage[unicode,bookmarksnumbered,hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Complete Classification of Local Rings Satisfying the VandeBogert--Walker Koszul Equality Property},
   pdfauthor={Peiwei Wu and Qian Peng}
 }
+
+% The main results share a single alphabetical sequence.
 \newtheorem{mainthm}{Theorem}
 \renewcommand{\themainthm}{\Alph{mainthm}}
 \newtheorem{maincor}[mainthm]{Corollary}
@@ -1110,11 +1110,40 @@ and the scalar factorization in Step~3. Other tests include odd
 residues modulo \(16\), polynomials of degree at most two at the two
 rational points, the composition and field inverse in the \(\F_4\)
 example, and products of successive differentials in dimensions three
-and four. The proofs establish exactness on \(U\), nonmembership in
-parameter ideals, finiteness, and the general statements.
+and four. Test 3E checks only the first component of its fiber product.
+Exactness on \(U\), nonmembership in parameter ideals and the general
+statements follow from the proofs above.
+
+\subsection*{Formalization}
+
+Stage~1 of the Lean 4 formalization covers eight of the ten
+numbered results in full. These are Corollary~\ref{cor:C},
+Proposition~\ref{prop:D}, Lemma~\ref{lem:min},
+Theorems~\ref{thm:exterior} and~\ref{thm:failure}, and
+Lemmas~\ref{lem:units}--\ref{lem:finite}. Some proofs use a different
+argument. For example, in Lemma~\ref{lem:finite} the formal proof
+shows that every section preserves the maximal ideal under
+multiplication and that the algebra of such sections is module-finite.
+
+The formal proofs of Theorem~\ref{thm:A} and Corollary~\ref{cor:B}
+are incomplete. They cover all characteristics through dimension four
+and prove necessity of the Cohen--Macaulay condition for every
+\(d\ge3\). The witness in Theorem~\ref{thm:A} is constructed when
+\(d\le4\) or \(t<d\). At full depth and \(d>0\), a tiny complex of total
+rank at most \(2^d\) is proved to be a parameter Koszul complex whenever
+\(b_1\le d\) or \(b_{d-1}\le d\).
+
+For \(d\ge5\) and \(t=d\), the proof above uses \cite[Theorem~B]{WP26}.
+The formal argument reduces the remaining implication to the following
+estimate. If \(L\) is a minimal finite free resolution in degrees
+\(0,\ldots,d\) of a nonzero finite-length module and its ranks satisfy
+\(b_1>d\) and \(b_{d-1}>d\), then \(\sum_{j=0}^d b_j>2^d\).
+This estimate remains unproved in Lean. Cancelling a contractible
+summand can decrease the total, so the reduction also requires ruling
+out totals strictly below \(2^d\).
 
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{SGA2}
 \small

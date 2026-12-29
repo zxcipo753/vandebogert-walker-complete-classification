@@ -1,6 +1,12 @@
 # Complete Classification of Local Rings Satisfying the VandeBogert--Walker Koszul Equality Property
 
-Peiwei Wu and Qian Peng
+**Peiwei Wu and Qian Peng**
+
+v1.1.1 · December 15, 2026 · [Correspondence](mailto:qianpeng@student.unimelb.edu.au)
+
+[Manuscript](main.pdf) · [Source](main.tex) · [Zenodo collection](https://doi.org/10.5281/zenodo.25225510)
+
+The [archived manuscript](https://doi.org/10.5281/zenodo.25226344) is the v1.1.0 baseline. This revision adds the first stage of the Lean 4 formalization and describes its scope.
 
 ## Overview
 
@@ -31,7 +37,32 @@ In dimension two and depth one, Lemma 4.2 identifies $S^\times/R^\times$ with $\
 - `verify/verify.py` — Standalone SymPy script for the finite checks below.
 - `CITATION.cff`, `.zenodo.json` — Citation and archival metadata.
 
-## Scope of the checks
+## Lean 4 formalization
+
+The Stage 1 archive contains the formal proofs of Corollary C, Proposition D, Lemma 2.1, Theorems 3.1 and 3.2, and Lemmas 4.1–4.3. It covers Theorem A and Corollary B in all applicable dimensions through four, without a restriction on characteristic. In every dimension at least three it proves necessity of the Cohen–Macaulay condition. The non-Koszul witness is formalized for $d\le4$ or $\operatorname{depth} R<d$.
+
+The [paper proof of sufficiency](https://doi.org/10.5281/zenodo.25223652) uses the authors' earlier equality theorem. The Lean proof establishes rigidity at full depth for positive $d$ and total rank at most $2^d$ if $b_1\le d$ or $b_{d-1}\le d$. The remaining step for $d\ge5$ is to show that a minimal free resolution in degrees $0,\ldots,d$ of a nonzero finite-length module over a local ring of dimension and depth $d$, with $b_1,b_{d-1}>d$, has total rank strictly greater than $2^d$. This includes excluding smaller totals after cancellation. The reduction in Lean does not establish this inequality.
+
+### Offline checks
+
+Place `VandeBogertWalker-lean4-stage1-v111.tar.gz` next to `main.tex`. Its SHA-256 is `d6782a0def46433025b1047939ed79420e6ae1381cd8383e23ac87e4e557f1cc`. With Python 3.12 or later and `shasum`, run the following from this directory. Extract into a new directory because the archive paths start at the bundle root.
+
+```sh
+set -eu
+shasum -a 256 -c SHA256SUMS.txt
+printf '%s  %s\n' 'd6782a0def46433025b1047939ed79420e6ae1381cd8383e23ac87e4e557f1cc' 'VandeBogertWalker-lean4-stage1-v111.tar.gz' | shasum -a 256 -c -
+mkdir bundle
+python3 -I -B -m tarfile --filter data -e VandeBogertWalker-lean4-stage1-v111.tar.gz bundle
+(
+  cd bundle
+  shasum -a 256 -c SHA256SUMS
+  python3 -I -B -W error check_scope.py ../main.tex --self-test
+)
+```
+
+The static check verifies the manuscript binding, evidence files, theorem references and compressed export. See `bundle/SCOPE.md` for the correspondence with the paper and `bundle/README.md` for the pinned proof environment. The offline commands read the archived logs without repeating the kernel checks.
+
+## Scope of the symbolic checks
 
 **Part 1.** For $t=0$ and $2\le d\le5$, the script checks $(\partial')^2=0$ modulo the relations $zy_i=0$ and the entry $-y_2-z$. For $3\le d\le5$ and $1\le t<d$, it checks the total rank, unchanged first differential, entry $-z$, square of the perturbation, and both local formulas of Theorem 3.2. These nine pairs $(d,t)$ give 38 chart choices.
 
@@ -65,8 +96,8 @@ The manuscript proves exactness on the punctured spectrum, nonmembership in para
 Use Python 3 with SymPy and assertions enabled, and Tectonic for the PDF.
 
 ```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 verify/verify.py
-tectonic main.tex
+python3 -I -B verify/verify.py
+SOURCE_DATE_EPOCH=1797292800 tectonic main.tex
 ```
 
 ## License

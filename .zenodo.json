@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publisher": "Zenodo",
   "publication_date": "2026-12-15",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -15,7 +15,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>We give a complete, characteristic-free classification of all commutative Noetherian local rings (<em>R</em>, <strong>m</strong>, <em>k</em>) of Krull dimension <em>d</em> &ge; 0 satisfying the VandeBogert&ndash;Walker Koszul equality property (VW): every finite free complex concentrated in degrees 0, &hellip;, <em>d</em> with nonzero finite-length homology and total rank 2<sup><em>d</em></sup> is isomorphic to a Koszul complex on a system of parameters.</p><p>In dimensions <em>d</em> &le; 1, property (VW) holds unconditionally for every local ring. In all dimensions <em>d</em> &ge; 3, property (VW) holds if and only if <em>R</em> is Cohen&ndash;Macaulay; failure for every non-Cohen&ndash;Macaulay ring of dimension <em>d</em> &ge; 3 and every depth-zero ring of dimension <em>d</em> &ge; 2 is proved uniformly via an exterior-algebra perturbation of a Koszul complex equipped with explicit local chain isomorphisms on the punctured spectrum.</p><p>In dimension <em>d</em> = 2, depth-zero rings always fail (VW), whereas for depth-one rings every tiny complex of total rank 4 carries a canonical quasi-isomorphism invariant in <em>S</em><sup>&times;</sup>/<em>R</em><sup>&times;</sup>, where <em>S</em> = &Gamma;(Spec(<em>R</em>) &setminus; {<strong>m</strong>}, <em>O</em><sub><em>R</em></sub>), realizing every coset and vanishing precisely for Koszul complexes. We prove that a two-dimensional local ring satisfies (VW) if and only if either <em>R</em> is Cohen&ndash;Macaulay, or depth <em>R</em> = 1 and the completion of <em>R</em> is a fiber product over <strong>F</strong><sub>2</sub> of <em>r</em> &ge; 2 two-dimensional complete Cohen&ndash;Macaulay local rings with residue field <strong>F</strong><sub>2</sub>. Explicit non-Cohen&ndash;Macaulay examples satisfying (VW) are constructed in equicharacteristic 2, in mixed characteristic (0, 2), and as non-complete two-dimensional Noetherian local domains of depth 1. Consequently, for any local ring of dimension <em>d</em> &ge; 2 with <em>d</em> &ge; 3, residue field distinct from <strong>F</strong><sub>2</sub>, analytic irreducibility, Henselian domain structure, depth 0, or non-zero <strong>m</strong>&middot;<em>H</em><sup>1</sup><sub><strong>m</strong></sub>(<em>R</em>), property (VW) characterizes the Cohen&ndash;Macaulay condition.</p><p>This revision strengthens the completion lemma in dimension two to the explicit group isomorphism <em>S</em><sup>&times;</sup>/<em>R</em><sup>&times;</sup> &cong; <em>&Scirc;</em><sup>&times;</sup>/<em>R&circ;</em><sup>&times;</sup>, adds the Chevalley&ndash;Eilenberg interpretation of the exterior-algebra perturbation, sharpens the comparison with earlier column-twisting constructions and Goto's gluing examples, and refines notation and exposition throughout.</p>",
+  "description": "We classify commutative Noetherian local rings of dimension d for which every tiny complex of total rank 2^d is isomorphic to a Koszul complex on a system of parameters. All rings of dimension at most one have this property. In dimension at least three it characterizes Cohen–Macaulay rings. In dimension two the additional rings have completions that are fiber products of at least two complete two-dimensional Cohen–Macaulay local rings over their common residue field F₂. At depth one in dimension two, a unit on the punctured spectrum modulo the units of the ring detects the obstruction for each complex. Every class occurs. In higher dimensions we construct counterexamples by perturbing a Koszul differential while preserving its local isomorphism type off the closed point.\n\nThe Stage 1 Lean 4 formalization covers eight numbered results in full and proves Theorem A and Corollary B through dimension four, leaving Cohen–Macaulay sufficiency in dimensions at least five open in Lean.",
   "keywords": [
     "total rank conjecture",
     "Koszul complexes",
@@ -26,10 +26,25 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25226344",
+      "scheme": "doi",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/vandebogert-walker-complete-classification",
       "scheme": "url",
       "relation": "isSupplementedBy",
       "resource_type": "software"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
     }
   ]
 }
